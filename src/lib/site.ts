@@ -3,11 +3,10 @@ export const SITE = {
   tagline: "Split it. Settle it. Pola-pola.",
   description:
     "A shared ledger for trips, flats and dinners. One link for the whole group. No app, no accounts, no limit on expenses.",
-  // Legal details shown on /terms and /privacy. Fill these in before launch.
   operator: {
-    name: "[Your full legal name]",
-    address: "[Street and number, postcode, city], Bosnia and Herzegovina",
-    email: "hello@[your-domain]",
+    name: "Alem Begunić",
+    address: "Tešanj, Bosnia and Herzegovina",
+    email: "begunicalem6@gmail.com",
   },
   legalUpdated: "8 December 2026",
 } as const;
