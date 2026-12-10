@@ -144,6 +144,25 @@ export async function createGroup(input: { name: string; baseCurrency: string; m
   });
 }
 
+/** Replaces the group's secret link. The old link stops working at once. */
+export async function resetLink(g: GroupRow, actorId?: string | null): Promise<string> {
+  return db.transaction(async (tx) => {
+    const token = nanoid(21);
+    const actor = await resolveActor(tx, g.id, actorId);
+    await tx.update(groups).set({ token, lastActivityAt: new Date() }).where(eq(groups.id, g.id));
+    await tx.insert(activity).values({ groupId: g.id, memberId: actor, action: "group.link_reset", payload: {} });
+    return token;
+  });
+}
+
+/** Deletes the group and everything in it (members, expenses, activity cascade). */
+export async function deleteGroup(g: GroupRow, confirmName: string): Promise<void> {
+  if (confirmName.trim().toLocaleLowerCase() !== g.name.trim().toLocaleLowerCase()) {
+    throw new ApiError(400, "Type the group's name exactly to delete it.");
+  }
+  await db.delete(groups).where(eq(groups.id, g.id));
+}
+
 export async function addMember(g: GroupRow, name: string, actorId?: string | null) {
   return db.transaction(async (tx) => {
     const [{ n, maxSort }] = await tx

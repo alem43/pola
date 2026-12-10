@@ -45,3 +45,13 @@ export function forgetGroup(token: string) {
   setMe(token, null);
   writeCache(token, null);
 }
+
+/** Moves everything stored for a group to its new link after a reset. */
+export function moveGroup(from: string, to: string, name: string) {
+  const me = getMe(from);
+  const cache = readCache(from);
+  forgetGroup(from);
+  if (me) setMe(to, me);
+  if (cache) writeCache(to, cache);
+  rememberGroup(to, name);
+}

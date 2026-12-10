@@ -17,12 +17,20 @@ export function clientIp(req: Request): string {
   // Set by the hosting platform, not by the browser (Netlify, then Vercel).
   const real = req.headers.get("x-nf-client-connection-ip") ?? req.headers.get("x-real-ip");
   if (real) return real.trim();
-  const fwd = req.headers.get("x-forwarded-for");
-  return fwd?.split(",")[0]?.trim() || "unknown";
+  // X-Forwarded-For's first entry is whatever the client sent, so it is only
+  // trusted in development, where there is no platform header.
+  if (process.env.NODE_ENV !== "production") {
+    return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  }
+  return "unknown";
 }
 
 // IPs are never stored in the clear: only a keyed hash, and only for the window.
 function ipKey(ip: string): string {
+  // Without the secret, the hashes are unkeyed and IPs could be recovered by brute force.
+  if (!env.ipHashSecret && process.env.NODE_ENV === "production") {
+    throw new Error("IP_HASH_SECRET is not set. Add it to the hosting environment variables.");
+  }
   return createHash("sha256").update(`${env.ipHashSecret}|${ip}`).digest("base64url").slice(0, 24);
 }
 

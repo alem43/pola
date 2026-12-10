@@ -148,6 +148,8 @@ function describe(a: ActivityDTO, who: (id: string | null) => string): ReactNode
       });
       return <>{actor} changed {title}{parts.length ? `: ${parts.join(", ")}` : ""}</>;
     }
+    case "group.link_reset":
+      return <>{actor} reset the group link. Old links no longer work</>;
     case "pass.purchase":
       return <>Trip Pass bought for this group</>;
     case "pass.refund":

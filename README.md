@@ -215,6 +215,10 @@ Anyone with the link can edit, as in Splitwise groups. Trust comes from visibili
 - deletes are soft and restorable;
 - a member can't be archived while their balance isn't zero.
 
+"Who made it" is the member the browser says it is (`actorId`). It is checked to belong to the group, but anyone with the link can pick any name, so the log shows intent, not proof. That is the trade-off of having no accounts.
+
+If a link reaches the wrong people, **People → Make a new link** issues a new token and the old link stops working at once. **People → Delete group** removes the group and everything in it after the group's name is typed to confirm.
+
 ### Security
 
 - **Content Security Policy** with a per-request nonce, set in `src/proxy.ts`. No inline scripts without a nonce.
@@ -223,6 +227,8 @@ Anyone with the link can edit, as in Splitwise groups. Trust comes from visibili
 - **Zod validation** on every request body, with length, range and currency checks.
 - **Rate limits** per IP for group creation, writes, FX lookups, scans and checkout.
   - Stored in Postgres, keyed by a salted hash. Raw IPs are never stored.
+  - The client IP comes from the platform header (`x-nf-client-connection-ip` on Netlify, `x-real-ip` on Vercel). `X-Forwarded-For` is only read in development, because clients can set its first entry.
+  - In production, writes fail if `IP_HASH_SECRET` is missing, so the salt can't silently be empty.
 - **Polar webhooks** are signature-checked and idempotent. A repeated event changes nothing, and a refund removes exactly one pass.
 - **Receipt photos** are resized in the browser, processed in memory, and never stored.
 - **Scans** are reserved before the AI call and given back if it fails, so two people scanning at once can't exceed the limit.

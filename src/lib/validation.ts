@@ -93,6 +93,8 @@ export type ExpenseInput = z.infer<typeof expenseInput>;
 
 export const actorOnly = z.object({ actorId: actor });
 
+export const deleteGroupInput = z.object({ confirmName: z.string().max(200) });
+
 export const receiptResult = z.object({
   merchant: z.string().max(120).nullable().optional(),
   currency: z.string().max(8).nullable().optional(),

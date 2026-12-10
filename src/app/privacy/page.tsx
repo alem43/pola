@@ -14,7 +14,7 @@ export default function Privacy() {
         <li>No accounts, no tracking cookies, no ads. We don&rsquo;t sell or rent anyone&rsquo;s data.</li>
         <li>We store what people type into a group, so the group can see it.</li>
         <li>Receipt photos are read once and thrown away. We never store them.</li>
-        <li>Anyone with a group&rsquo;s link can ask us to delete that group.</li>
+        <li>Anyone with a group&rsquo;s link can delete that group from its People page, or ask us to.</li>
       </ul>
 
       <h2>1. Who is responsible</h2>
