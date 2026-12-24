@@ -1,7 +1,6 @@
 import "server-only";
 import { invertRate, multiplyRates, normalizeRate } from "@/lib/money";
 
-// The convertible mark is pegged to the euro by law.
 const BAM_PER_EUR = "1.95583";
 const API = "https://api.frankfurter.dev/v2/rates";
 
@@ -39,7 +38,6 @@ async function market(from: string, to: string, date: string): Promise<{ rate: s
   return fetchRate(from, to, null);
 }
 
-/** Price of one unit of `from` in `to`, for the given day. Null means "ask the user". */
 export async function getRate(from: string, to: string, date: string): Promise<FxQuote | null> {
   if (from === to) return { rate: "1", date, source: "same" };
 

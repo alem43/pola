@@ -12,15 +12,12 @@ const ROWS = [
   { who: "Nina", i: 3, what: "Fondue and wine", amt: "€64.80" },
 ];
 
-// What Nina owes after each expense is added (everything split four ways).
 const OWED = [0, 12000, 19800, 21960, 17100];
 const FINAL = ROWS.length + 1;
 
 const fmt = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
 
-/** The landing card plays out a weekend: expenses arrive one by one and the balance follows. */
 export function HeroDemo() {
-  // Server render shows the finished state, so the card is complete without JavaScript.
   const [step, setStep] = useState(FINAL);
 
   useEffect(() => {

@@ -7,10 +7,6 @@ import { convertMinor, formatMoney, parseRate } from "@/lib/money";
 
 type Quote = { key: string; rate: string | null; source?: string; date?: string };
 
-/**
- * Looks up the rate for (currency -> base) on `date`. Returns the effective
- * rate, which is the manual override if the user typed one.
- */
 export function useFx({ currency, base, date, initial }: { currency: string; base: string; date: string; initial?: { currency: string; date: string; rate: string } }) {
   const foreign = currency !== base;
   const key = foreign ? `${currency}|${date}` : "";

@@ -21,7 +21,6 @@ type Ctx = {
 
 const GroupCtx = createContext<Ctx | null>(null);
 
-// Latest request per group wins, so a slow response can't overwrite a newer one.
 const generation = new Map<string, number>();
 
 export function useGroup(): Ctx {

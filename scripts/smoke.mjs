@@ -1,5 +1,3 @@
-// End-to-end check against a running server: node scripts/smoke.mjs [baseUrl]
-// Covers the edge cases from the MVP spec. Creates real data, so point it at a dev database.
 import assert from "node:assert/strict";
 
 const BASE = process.argv[2] ?? process.env.BASE_URL ?? "http://localhost:3000";

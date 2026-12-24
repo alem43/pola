@@ -9,7 +9,6 @@ export const splitMode = pgEnum("split_mode", ["equal", "exact", "shares", "item
 
 const tz = (name: string) => timestamp(name, { withTimezone: true });
 const createdAt = () => tz("created_at").notNull().defaultNow();
-// Money is integer minor units. "number" mode is safe: amounts are capped at 1e12.
 const money = (name: string) => bigint(name, { mode: "number" });
 
 export const groups = pgTable("groups", {
@@ -75,7 +74,6 @@ export const receiptItems = pgTable("receipt_items", {
   position: integer("position").notNull(),
   name: text("name").notNull(),
   qty: integer("qty").notNull().default(1),
-  // Line total in the expense currency, not unit price.
   priceMinor: money("price_minor").notNull(),
 }, (t) => [index("receipt_items_expense_idx").on(t.expenseId)]);
 
@@ -93,14 +91,12 @@ export const activity = pgTable("activity", {
   createdAt: createdAt(),
 }, (t) => [index("activity_group_idx").on(t.groupId, t.createdAt)]);
 
-// Maps a Polar checkout back to its group, in case order metadata is missing.
 export const passCheckouts = pgTable("pass_checkouts", {
   checkoutId: text("checkout_id").primaryKey(),
   groupId: uuid("group_id").notNull().references(() => groups.id, { onDelete: "cascade" }),
   createdAt: createdAt(),
 });
 
-// Webhook idempotency. Key is "<event>:<order id>".
 export const processedEvents = pgTable("processed_events", {
   key: text("key").primaryKey(),
   groupId: uuid("group_id").references(() => groups.id, { onDelete: "set null" }),

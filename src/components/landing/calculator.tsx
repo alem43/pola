@@ -1,7 +1,6 @@
 import { Mark } from "../brand";
 import { Avatar } from "../ui";
 
-// One trip, worked out for real: these are the payments Pola suggests for it.
 const SCRATCH = [
   { text: "Chalet  480 ÷ 4 = 120", tone: "" },
   { text: "Lift passes  312 ÷ 3 = 104  (Nina skipped)", tone: "" },

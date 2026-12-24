@@ -1,4 +1,3 @@
-// ISO 4217 active currencies: [minor unit digits, English name]
 export const CURRENCY_DATA: Record<string, readonly [number, string]> = {
   AED: [2, "United Arab Emirates Dirham"],
   AFN: [2, "Afghan Afghani"],

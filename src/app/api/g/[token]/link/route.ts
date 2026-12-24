@@ -5,7 +5,6 @@ import { actorOnly } from "@/lib/validation";
 
 type Ctx = { params: Promise<{ token: string }> };
 
-/** Issues a new secret link for the group; the current one stops working. */
 export const POST = route<Ctx>(async (req, { params }) => {
   await rateLimit(req, "write");
   const g = await findGroup((await params).token);

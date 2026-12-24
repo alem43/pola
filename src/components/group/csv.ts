@@ -3,7 +3,6 @@ import type { GroupState } from "@/lib/types";
 
 const cell = (v: string | number) => {
   const s = String(v);
-  // Neutralise spreadsheet formula injection and quote everything else safely.
   const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
   return `"${safe.replace(/"/g, '""')}"`;
 };

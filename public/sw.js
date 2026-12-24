@@ -1,5 +1,3 @@
-// Offline support: cached app shell and static assets. Data comes from the
-// network; the app keeps its own last-known copy of each group in localStorage.
 const VERSION = "1";
 const STATIC = `pola-static-${VERSION}`;
 const PAGES = `pola-pages-${VERSION}`;

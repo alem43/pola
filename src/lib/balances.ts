@@ -6,7 +6,6 @@ export type LedgerEntry = {
 
 export type Transfer = { from: string; to: string; amountMinor: number };
 
-/** net = paid - owed, per member. Positive means the group owes them. */
 export function computeNet(memberIds: readonly string[], entries: readonly LedgerEntry[]): Record<string, number> {
   const net: Record<string, number> = Object.fromEntries(memberIds.map((id) => [id, 0]));
   for (const e of entries) {
@@ -16,11 +15,6 @@ export function computeNet(memberIds: readonly string[], entries: readonly Ledge
   return net;
 }
 
-/**
- * Greedy settlement: repeatedly match the largest creditor with the largest
- * debtor. Produces at most n-1 transfers. Ties fall back to member order so the
- * suggestion doesn't reshuffle between page loads.
- */
 export function simplifyDebts(net: Record<string, number>, order: readonly string[]): Transfer[] {
   const pos = new Map(order.map((id, i) => [id, i]));
   const rank = (id: string) => pos.get(id) ?? Number.MAX_SAFE_INTEGER;

@@ -25,7 +25,6 @@ export function route<C>(fn: Handler<C>): Handler<C> {
       if (err instanceof z.ZodError) return json({ error: firstIssue(err) }, 400);
       if (isUniqueViolation(err)) return json({ error: "That name is already taken in this group" }, 409);
       console.error(err);
-      // In development, say what actually broke. Production never leaks internals.
       const hint = process.env.NODE_ENV === "development" ? ` [dev] ${devHint(err)}` : "";
       return json({ error: `Something went wrong on our side. Try again.${hint}` }, 500);
     }

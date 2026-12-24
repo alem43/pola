@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Animates a number towards `target` with an ease-out curve. Instant if the user prefers reduced motion. */
 export function useCountUp(target: number, duration = 750): number {
   const [shown, setShown] = useState(0);
   const current = useRef(0);

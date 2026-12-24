@@ -1,8 +1,3 @@
-/**
- * Largest-remainder allocation. Each part gets floor(total * w / W); the units
- * left over go to the largest fractional remainders, ties broken by position.
- * Always returns parts that sum exactly to `total`.
- */
 export function allocate(total: number, weights: readonly (number | bigint)[]): number[] {
   if (!Number.isSafeInteger(total) || total < 0) throw new Error("allocate: bad total");
   const w = weights.map((x) => BigInt(x));
@@ -23,7 +18,6 @@ export function splitEqual(total: number, n: number): number[] {
   return allocate(total, Array(n).fill(1));
 }
 
-/** Weights like "1", "1.5", "0.25" -> integers scaled by 100. */
 export function parseWeight(w: string): bigint | null {
   const m = /^(\d{1,4})(?:\.(\d{1,2}))?$/.exec(w.trim());
   if (!m) return null;
@@ -45,7 +39,6 @@ export type SplitResult = { ok: true; shares: ShareRow[] } | { ok: false; error:
 type Ctx = {
   amountMinor: number;
   amountBaseMinor: number;
-  /** Sort position of each member; also the set of members allowed in the split. */
   order: ReadonlyMap<string, number>;
 };
 
@@ -58,11 +51,6 @@ function unknownMember(ids: Iterable<string>, order: ReadonlyMap<string, number>
   return false;
 }
 
-/**
- * Turns a split description into per-member shares in both the expense
- * currency and the group base currency. The base amount is split directly
- * (never share-by-share conversion), so both columns always sum exactly.
- */
 export function computeSplit(split: SplitInput, ctx: Ctx): SplitResult {
   const { amountMinor, amountBaseMinor, order } = ctx;
 

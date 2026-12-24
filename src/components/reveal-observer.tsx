@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/** Reveals [data-reveal] elements as they scroll into view. Works in every browser. */
 export function RevealObserver() {
   const pathname = usePathname();
 

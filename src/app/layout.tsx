@@ -28,8 +28,6 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  // Reading headers renders every page per request, which lets the CSP nonce
-  // from proxy.ts reach Next's inline scripts.
   await headers();
   return (
     <html lang="en" className="dark" data-scroll-behavior="smooth">

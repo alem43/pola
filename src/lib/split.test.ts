@@ -81,7 +81,6 @@ describe("computeSplit", () => {
       ],
       extrasMinor: 400,
     }, 4400);
-    // a: 1200 + 1000 = 2200, b: 800 + 1000 = 1800; extras 400 split 2200:1800 -> 220:180
     expect(r.ok && r.shares.map((s) => [s.memberId, s.shareMinor])).toEqual([["a", 2420], ["b", 1980]]);
   });
 

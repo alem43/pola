@@ -56,7 +56,6 @@ export async function POST(req: Request) {
         }).where(eq(groups.id, groupId));
         await tx.insert(activity).values({ groupId, action: "pass.purchase", payload: { orderId: order.id } });
       } else if (order.status === "refunded") {
-        // Take back only the days this order paid for; a second, stacked pass stays.
         await tx.update(groups).set({
           passExpiresAt: sql`greatest(now(), ${groups.passExpiresAt} - ${PASS.days} * interval '1 day')`,
         }).where(eq(groups.id, groupId));

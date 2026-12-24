@@ -17,9 +17,7 @@ export type ExpenseDTO = {
   date: string;
   createdAt: string;
   updatedAt: string;
-  /** memberId -> share in the base currency */
   shares: Record<string, number>;
-  /** memberId -> share in the expense currency. Omitted when it equals `shares`. */
   sharesOriginal?: Record<string, number>;
   weights?: Record<string, string>;
   items?: ItemDTO[];

@@ -1,19 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  /* Surfaces, darkest to lightest */
   --color-night: #0e0f13;
   --color-raised: #17191f;
   --color-field: #1d2028;
   --color-line: #ffffff14;
   --color-edge: #ffffff26;
 
-  /* Text */
   --color-chalk: #f3f1ec;
   --color-mist: #a3a5b0;
   --color-dim: #6f727e;
 
-  /* Accents, each with one job */
   --color-violet: #8c7bff;
   --color-violet-hi: #a597ff;
   --color-lime: #bdf35c;
@@ -31,21 +28,18 @@
     to { opacity: 1; transform: none; }
   }
 
-  /* Hero entrance: soft blur-in from below. */
   --animate-fade-up: fade-up 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(22px); filter: blur(8px); }
     to { opacity: 1; transform: none; filter: blur(0); }
   }
 
-  /* Cards: small springy pop. */
   --animate-pop: pop 700ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
   @keyframes pop {
     from { opacity: 0; transform: translateY(16px) scale(0.96); }
     to { opacity: 1; transform: none; }
   }
 
-  /* The logo halves start together and spring apart. */
   --animate-split-l: split-l 900ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
   --animate-split-r: split-r 900ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
   @keyframes split-l {
@@ -97,7 +91,6 @@
   line-height: 0.95;
 }
 
-/* Money: tabular figures so columns line up. */
 @utility num {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
@@ -114,8 +107,6 @@
   touch-action: manipulation;
 }
 
-/* Scroll reveal. RevealObserver adds .reveal-ready to <html> once JavaScript runs,
-   so content is never hidden for people without it. */
 [data-reveal] {
   transition:
     opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
@@ -132,7 +123,6 @@
   transform: translateX(64px);
 }
 
-/* Strike-through that draws itself once its row is revealed. */
 .strike {
   background: linear-gradient(currentColor, currentColor) 0 58% / 0% 2.5px no-repeat;
   transition: background-size 0.7s cubic-bezier(0.65, 0, 0.35, 1);
@@ -143,7 +133,6 @@ html:not(.reveal-ready) .strike,
   background-size: 100% 2.5px;
 }
 
-/* Endless currency strip. */
 @keyframes marquee {
   to { transform: translateX(-50%); }
 }
@@ -155,7 +144,6 @@ html:not(.reveal-ready) .strike,
   animation-play-state: paused;
 }
 
-/* "Pola" and "-pola." start together and split apart. */
 @keyframes split-in-l {
   from { transform: translateX(0.55em); opacity: 0; filter: blur(10px); }
   60% { opacity: 1; }
@@ -167,19 +155,16 @@ html:not(.reveal-ready) .strike,
   to { transform: none; opacity: 1; filter: blur(0); }
 }
 
-/* A row that was just added glows, then settles. */
 @keyframes flash {
   0%, 30% { background-color: color-mix(in srgb, var(--color-violet) 22%, transparent); }
   100% { background-color: transparent; }
 }
 
-/* Live demo rows slide in. */
 @keyframes row-in {
   from { opacity: 0; transform: translateY(-10px) scale(0.98); max-height: 0; }
   to { opacity: 1; transform: none; max-height: 80px; }
 }
 
-/* Confetti for "everyone is square". */
 @keyframes burst {
   0% { transform: translate(0, 0) rotate(0) scale(0.6); opacity: 1; }
   100% { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); opacity: 0; }

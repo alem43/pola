@@ -1,4 +1,3 @@
-/** Downscales a photo to fit within `max` px and re-encodes it as JPEG. */
 export async function resizeImage(file: File, max = 1600, quality = 0.8): Promise<Blob> {
   const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
   const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height));

@@ -1,5 +1,3 @@
-// Everything here lives only in this browser. Nothing is sent anywhere.
-
 export type RecentGroup = { token: string; name: string; seen: number };
 
 const KEY_RECENT = "pola:recent";
@@ -19,9 +17,7 @@ function write(key: string, value: unknown) {
   try {
     if (value === null) localStorage.removeItem(key);
     else localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // Storage full or blocked (private mode). The app still works, it just forgets.
-  }
+  } catch {}
 }
 
 export const getMe = (token: string) => read<string>(meKey(token));
@@ -46,7 +42,6 @@ export function forgetGroup(token: string) {
   writeCache(token, null);
 }
 
-/** Moves everything stored for a group to its new link after a reset. */
 export function moveGroup(from: string, to: string, name: string) {
   const me = getMe(from);
   const cache = readCache(from);

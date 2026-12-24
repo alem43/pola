@@ -27,7 +27,6 @@ export function formatRateShort(rate: string): string {
   return n >= 100 ? n.toFixed(2) : n.toPrecision(5).replace(/\.?0+$/, "");
 }
 
-/** Furthest date an expense may be dated (the server accepts up to a year ahead). */
 export function latestDate(): string {
   return new Date(Date.now() + 364 * 86400_000).toISOString().slice(0, 10);
 }

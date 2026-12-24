@@ -30,7 +30,6 @@ export const POST = route<Ctx>(async (req, { params }) => {
   if (!(file instanceof File)) throw new ApiError(400, "Attach a photo of the receipt.");
   if (file.size > MAX_BYTES) throw new ApiError(413, "That photo is too large.");
 
-  // The image only lives in memory for this request. It is never written anywhere.
   const bytes = new Uint8Array(await file.arrayBuffer());
   const type = sniff(bytes);
   if (!type || !TYPES.has(type)) throw new ApiError(415, "Use a JPEG, PNG or WebP photo.");

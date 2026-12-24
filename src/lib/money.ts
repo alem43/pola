@@ -1,7 +1,5 @@
 import { CURRENCY_DATA } from "./currency-data";
 
-// Hard ceiling for any single amount, in minor units. With the per-group
-// expense cap (5000) every sum stays below Number.MAX_SAFE_INTEGER.
 export const MAX_MINOR = 1_000_000_000_000;
 
 export const RATE_SCALE = 12;
@@ -50,7 +48,6 @@ export function formatMoney(minor: number, currency: string): string {
   return formatter(currency).format(minor / 10 ** currencyDecimals(currency));
 }
 
-/** Plain number string for inputs, e.g. 1250 EUR -> "12.50". */
 export function toMajorString(minor: number, currency: string): string {
   const d = currencyDecimals(currency);
   const neg = minor < 0;
@@ -59,11 +56,6 @@ export function toMajorString(minor: number, currency: string): string {
   return neg ? `-${out}` : out;
 }
 
-/**
- * Parses user input like "12,50", "1.234,56", "1,200" or "3" into minor units.
- * The last separator is treated as decimal if it is followed by no more digits
- * than the currency allows; otherwise every separator is a thousands separator.
- */
 export function parseAmount(input: string, currency: string): number | null {
   const d = currencyDecimals(currency);
   const s = input.trim().replace(/[\s '’]/g, "");
@@ -89,7 +81,6 @@ export function parseAmount(input: string, currency: string): number | null {
   return minor;
 }
 
-/** Parses a positive decimal rate string into a bigint scaled by 10^12. */
 export function parseRate(rate: string): bigint | null {
   const m = /^(\d{1,12})(?:\.(\d{1,12}))?$/.exec(rate.trim());
   if (!m) return null;
@@ -103,7 +94,6 @@ export function formatRate(scaled: bigint): string {
   return frac ? `${int}.${frac}` : `${int}`;
 }
 
-/** Normalises any finite positive number or decimal string to a 12-dp rate string. */
 export function normalizeRate(value: number | string): string | null {
   const s = typeof value === "number" ? (Number.isFinite(value) && value > 0 ? value.toFixed(RATE_SCALE) : "") : value;
   const scaled = parseRate(s);
@@ -125,11 +115,6 @@ export function invertRate(a: string): string | null {
   return inv > 0n ? formatRate(inv) : null;
 }
 
-/**
- * Converts an amount in `from` minor units to `to` minor units.
- * `rate` is the price of one major unit of `from`, expressed in major units of `to`.
- * Rounds half up. Returns null if the rate is invalid.
- */
 export function convertMinor(amountMinor: number, from: string, to: string, rate: string): number | null {
   const scaled = parseRate(rate);
   if (scaled === null) return null;

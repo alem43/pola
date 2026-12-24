@@ -144,7 +144,6 @@ export async function createGroup(input: { name: string; baseCurrency: string; m
   });
 }
 
-/** Replaces the group's secret link. The old link stops working at once. */
 export async function resetLink(g: GroupRow, actorId?: string | null): Promise<string> {
   return db.transaction(async (tx) => {
     const token = nanoid(21);
@@ -155,7 +154,6 @@ export async function resetLink(g: GroupRow, actorId?: string | null): Promise<s
   });
 }
 
-/** Deletes the group and everything in it (members, expenses, activity cascade). */
 export async function deleteGroup(g: GroupRow, confirmName: string): Promise<void> {
   if (confirmName.trim().toLocaleLowerCase() !== g.name.trim().toLocaleLowerCase()) {
     throw new ApiError(400, "Type the group's name exactly to delete it.");
@@ -246,7 +244,6 @@ export async function saveExpense(g: GroupRow, input: ExpenseInput, expenseId?: 
       if (n >= LIMITS.expensesPerGroup) throw new ApiError(409, "This group has hit the expense limit. Start a new group for the next trip.");
     }
 
-    // Archived people stay valid only on expenses they were already part of.
     const grandfathered = new Set([...existingShares.map((s) => s.memberId), existing?.paidByMemberId]);
     const order = new Map(memberRows.filter((m) => !m.archived || grandfathered.has(m.id)).map((m) => [m.id, m.sortOrder]));
     if (!order.has(input.paidBy)) throw new ApiError(400, "Pick who paid.");
@@ -353,8 +350,6 @@ export async function restoreExpense(g: GroupRow, expenseId: string, actorId?: s
     if (!e) throw new ApiError(404, "Nothing to restore.");
     const actor = await resolveActor(tx, g.id, actorId);
 
-    // Bring back anyone who was removed after this expense was deleted,
-    // otherwise they'd carry a balance while hidden.
     const involved = await tx.select({ id: expenseShares.memberId }).from(expenseShares).where(eq(expenseShares.expenseId, e.id));
     const ids = [...new Set([e.paidByMemberId, ...involved.map((r) => r.id)])];
     const revived = await tx.update(members).set({ archived: false })
@@ -390,7 +385,6 @@ export async function listActivity(g: GroupRow, before?: string): Promise<{ entr
   };
 }
 
-/** Reserves one receipt scan. Returns false if the pass is inactive or used up. */
 export async function consumeScan(groupId: string): Promise<boolean> {
   const rows = await db.update(groups)
     .set({ scansUsed: sql`${groups.scansUsed} + 1` })

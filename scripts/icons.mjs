@@ -1,7 +1,5 @@
-// Renders the PWA icons. Run with: node scripts/icons.mjs
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
-// sharp ships with Next.js; resolve it from there if it isn't a direct dependency.
 let sharp;
 try { sharp = require("sharp"); } catch { sharp = require(require.resolve("sharp", { paths: [require.resolve("next/package.json")] })); }
 

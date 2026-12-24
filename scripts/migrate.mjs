@@ -1,5 +1,3 @@
-// Applies drizzle/*.sql with the same driver the app uses (DB_DRIVER="ws" = port 443).
-// Same journal table as drizzle-kit migrate, so the two are interchangeable.
 import { config } from "dotenv";
 
 config({ path: ".env.local", quiet: true });
