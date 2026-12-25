@@ -32,7 +32,8 @@ export default function Privacy() {
       </p>
       <p>
         <strong>Technical data.</strong> Our hosting provider processes IP addresses and browser details in short-lived server logs to keep the
-        service running and secure. To stop abuse, we keep a keyed, one-way hash of your IP address for up to 24 hours. We can&rsquo;t turn it
+        service running and secure. To stop abuse, we keep a keyed, one-way hash of your IP address. Hashes older than 24 hours are deleted
+        the next time anyone uses {SITE.name}. We can&rsquo;t turn it
         back into the address. Basis: legitimate interest in security (Art. 6(1)(f)).
       </p>
       <p>
@@ -51,7 +52,8 @@ export default function Privacy() {
       </p>
       <p>
         <strong>On your device.</strong> Your browser&rsquo;s local storage keeps which person you picked in each group, the groups
-        you&rsquo;ve opened, and a copy of each group for offline viewing. This is needed for the app to work, isn&rsquo;t used for tracking,
+        you&rsquo;ve opened, and a copy of each group for offline viewing. Session storage remembers, until you close the tab, that the
+        &ldquo;all settled&rdquo; animation has already played. This is needed for the app to work, isn&rsquo;t used for tracking,
         and isn&rsquo;t sent to us beyond the normal requests the app makes. You can clear it with &ldquo;Remove from this device&rdquo; in a
         group&rsquo;s menu, or in your browser settings.
       </p>
@@ -75,7 +77,7 @@ export default function Privacy() {
       <ul>
         <li>Group content stays as long as the group exists. Deleted expenses are kept so they can be restored, until the group is deleted.</li>
         <li>Groups with no activity for 24 months may be deleted.</li>
-        <li>Hashed IP addresses used for rate limiting: up to 24 hours.</li>
+        <li>Hashed IP addresses used for rate limiting: deleted once they are older than 24 hours, at the next request anyone makes.</li>
         <li>Server logs: as long as our hosting provider keeps them, typically days, not months.</li>
       </ul>
 

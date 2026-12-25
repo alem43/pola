@@ -115,7 +115,8 @@ export function CreateGroupForm() {
         {busy ? "Creating…" : "Create group"}
       </Button>
       <p className="text-center text-sm text-dim">
-        By creating a group you agree to the <a href="/terms" className="underline underline-offset-2">terms</a>.
+        By creating a group you agree to the <a href="/terms" className="underline underline-offset-2">terms</a>. The{" "}
+        <a href="/privacy" className="underline underline-offset-2">privacy policy</a> explains what we store.
       </p>
     </form>
   );

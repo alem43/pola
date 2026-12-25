@@ -8,7 +8,7 @@ export const SITE = {
     address: "Tešanj, Bosnia and Herzegovina",
     email: "begunicalem6@gmail.com",
   },
-  legalUpdated: "8 December 2026",
+  legalUpdated: "25 December 2026",
 } as const;
 
 export const PASS = {

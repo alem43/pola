@@ -38,9 +38,7 @@ export async function rateLimit(req: Request, bucket: keyof typeof LIMITS): Prom
       count = case when rate_limits.window_start < now() - ${windowSec} * interval '1 second' then 1 else rate_limits.count + 1 end,
       window_start = case when rate_limits.window_start < now() - ${windowSec} * interval '1 second' then now() else rate_limits.window_start end
     returning count`);
-  if (Math.random() < 0.01) {
-    await db.execute(sql`delete from rate_limits where window_start < now() - interval '1 day'`);
-  }
+  await db.execute(sql`delete from rate_limits where window_start < now() - interval '1 day'`);
   const rows: { count: number }[] = Array.isArray(result) ? result : (result as unknown as { rows: { count: number }[] }).rows;
   if (Number(rows[0]?.count ?? 0) > limit) throw new ApiError(429, "Slow down a little and try again in a minute.");
 }

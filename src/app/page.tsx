@@ -84,7 +84,7 @@ export default function Home() {
 
         <CalculatorSection />
 
-        <section className="bg-lime text-night">
+        <section className="overflow-x-clip bg-lime text-night">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 md:grid-cols-2 md:items-end">
             <h2 data-reveal className="display text-5xl sm:text-7xl">What you won&rsquo;t find here</h2>
             <ul className="text-xl font-semibold sm:text-2xl">

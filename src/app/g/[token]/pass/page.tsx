@@ -18,6 +18,7 @@ function PassInner() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [waitedOut, setWaitedOut] = useState(false);
+  const [startNow, setStartNow] = useState(false);
 
   useEffect(() => {
     if (!returning || pass.active) return;
@@ -84,11 +85,25 @@ function PassInner() {
           <li className="flex gap-3"><span aria-hidden>→</span>Each person taps what they had. Shared plates split themselves.</li>
           <li className="flex gap-3"><span aria-hidden>→</span>Tax, tip and service are shared in proportion to what each person had.</li>
         </ul>
-        <p className="mt-6 text-sm text-night/70">{PASS.days} days, up to {PASS.scans} scans, for everyone in the group.</p>
+        <p className="mt-6 text-sm text-night/85">{PASS.days} days, up to {PASS.scans} scans, for everyone in the group.</p>
         {features.checkout ? (
-          <Button className="mt-7 !min-h-14 w-full !bg-night text-base !text-chalk hover:!bg-raised" disabled={busy} onClick={buy}>
-            {busy ? "Opening checkout…" : `Get Trip Pass for ${PASS.price}`}
-          </Button>
+          <>
+            <label className="mt-7 flex cursor-pointer items-start gap-3 text-sm leading-snug">
+              <input
+                type="checkbox"
+                checked={startNow}
+                onChange={(e) => setStartNow(e.target.checked)}
+                className="mt-0.5 size-5 shrink-0 cursor-pointer accent-night"
+              />
+              <span>
+                I want Trip Pass to start as soon as I pay. I understand that I lose my 14-day right to withdraw once the
+                group makes its first scan.
+              </span>
+            </label>
+            <Button className="mt-5 !min-h-14 w-full !bg-night text-base !text-chalk hover:!bg-raised" disabled={busy || !startNow} onClick={buy}>
+              {busy ? "Opening checkout…" : `Get Trip Pass for ${PASS.price}`}
+            </Button>
+          </>
         ) : (
           <p className="mt-7 rounded-2xl bg-night/15 px-4 py-3 text-sm font-medium">Payments aren&rsquo;t switched on yet.</p>
         )}
